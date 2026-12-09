@@ -1,0 +1,6 @@
+<!-- Source: IoT Shield jobsheet, Job 5.A (S4). Add inside <ossec_config> in /var/ossec/etc/ossec.conf
+     on the Raspberry Pi, then restart wazuh-agent. -->
+<localfile>
+  <log_format>syslog</log_format>
+  <location>/var/log/mosquitto/mosquitto.log</location>
+</localfile>

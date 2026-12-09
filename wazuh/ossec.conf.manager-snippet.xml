@@ -1,0 +1,35 @@
+<!-- tambahkan ke /var/ossec/etc/ossec.conf pada Wazuh Manager -->
+<!-- Source: IoT Shield jobsheet, Job 2.4. Reference configuration by the MK2 subject teacher,
+     published with permission. Reconstructed from the PDF appendix, unchanged. -->
+<!-- terima log syslog dari MikroTik (port 514/udp), hanya dari IP MikroTik 10.10.10.1 -->
+<remote>
+  <connection>syslog</connection>
+  <port>514</port>
+  <protocol>udp</protocol>
+  <allowed-ips>10.10.10.1</allowed-ips>
+</remote>
+<!-- daftarkan "perintah" respons = menjalankan script iotshield-respond.py -->
+<!-- timeout_allowed=yes: Wazuh boleh membatalkan blokir otomatis saat waktunya habis -->
+<command>
+  <name>iotshield-respond</name>
+  <executable>iotshield-respond.py</executable>
+  <timeout_allowed>yes</timeout_allowed>
+</command>
+<active-response>            <!-- tier-2 otomatis: S1 & S2 -->
+  <command>iotshield-respond</command>
+  <location>server</location>
+  <rules_id>100250,100201</rules_id>
+  <timeout>600</timeout>
+</active-response>
+<active-response>            <!-- tier-3 eskalasi -->
+  <command>iotshield-respond</command>
+  <location>server</location>
+  <rules_id>100300</rules_id>
+  <timeout>3600</timeout>
+</active-response>
+<active-response>            <!-- blokir lokal di Pi -->
+  <command>firewall-drop</command>
+  <location>local</location>
+  <rules_id>5712,5720</rules_id>
+  <timeout>600</timeout>
+</active-response>

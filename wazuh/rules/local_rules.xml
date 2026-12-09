@@ -1,0 +1,56 @@
+<!-- /var/ossec/etc/rules/local_rules.xml -->
+<!-- Source: IoT Shield jobsheet, Job 3.1 and Job 5. Reference code by the MK2 subject teacher,
+     published with permission. Reconstructed from the PDF appendix: rules unchanged, lines that
+     the PDF wrapped or merged are restored. -->
+<!-- Rule = aturan: "jika log cocok pola X, beri level bahaya Y". Level tinggi memicu respons. -->
+<group name="iot,mikrotik,iotshield,">
+  <!-- TIER-1: satu anomali IoT = catat saja (level 5, belum bertindak) -->
+  <rule id="100200" level="5">
+    <decoded_as>mikrotik-iot</decoded_as>
+    <description>Mikrotik: anomali IoT ($(srcip) -> $(dstip):$(dstport))</description>
+  </rule>
+  <!-- TIER-2 (S2): 5 anomali dalam 60 dtk dari IP sama = perangkat mencurigakan -> isolasi -->
+  <rule id="100201" level="10" frequency="5" timeframe="60">
+    <if_matched_sid>100200</if_matched_sid>
+    <same_source_ip />
+    <group>iotshield_offense,</group>
+    <description>IoT Shield: ESP32 $(srcip) anomali berulang - isolasi (tier-2)</description>
+  </rule>
+  <!-- TIER-2 (S1): brute force SSH terkonfirmasi (rule bawaan 5712/5720) -> blokir -->
+  <rule id="100250" level="10">
+    <if_sid>5712,5720</if_sid>
+    <group>iotshield_offense,</group>
+    <description>IoT Shield: brute force SSH dari $(srcip) - blokir (tier-2)</description>
+  </rule>
+  <!-- TIER-2 (S3): port scan Nmap terdeteksi MikroTik -> blokir penyerang -->
+  <rule id="100260" level="10">
+    <decoded_as>mikrotik-portscan</decoded_as>
+    <same_source_ip />
+    <group>iotshield_offense,</group>
+    <description>IoT Shield: port scan (pengintaian) dari $(srcip) - blokir (tier-2)</description>
+  </rule>
+  <!-- TIER-2 (S4): flood koneksi ke broker MQTT (10 koneksi/30 dtk dari IP sama) -->
+  <rule id="100270" level="5">
+    <decoded_as>mosquitto</decoded_as>
+    <description>Mosquitto: koneksi baru dari $(srcip)</description>
+  </rule>
+  <rule id="100271" level="10" frequency="10" timeframe="30">
+    <if_matched_sid>100270</if_matched_sid>
+    <same_source_ip />
+    <group>iotshield_offense,</group>
+    <description>IoT Shield: penyalahgunaan MQTT (flood koneksi) dari $(srcip) - blokir (tier-2)</description>
+  </rule>
+  <!-- TIER-2 (S6): ICMP/ping flood (DoS) terdeteksi MikroTik -> blokir penyerang -->
+  <rule id="100280" level="10">
+    <decoded_as>mikrotik-icmpflood</decoded_as>
+    <same_source_ip />
+    <group>iotshield_offense,</group>
+    <description>IoT Shield: ICMP flood / DoS dari $(srcip) - blokir (tier-2)</description>
+  </rule>
+  <!-- TIER-3: IP yang melanggar 3x dalam 1 jam = pelanggar berulang -> eskalasi + notifikasi -->
+  <rule id="100300" level="12" frequency="3" timeframe="3600">
+    <if_matched_group>iotshield_offense</if_matched_group>
+    <same_source_ip />
+    <description>IoT Shield: PELANGGAR BERULANG $(srcip) - eskalasi + notifikasi (tier-3)</description>
+  </rule>
+</group>
