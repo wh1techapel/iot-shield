@@ -1,6 +1,6 @@
 <!-- /var/ossec/etc/decoders/local_decoder.xml -->
 <!-- Source: IoT Shield jobsheet, Job 3.1 and Job 5. Reference code by the MK2 subject teacher,
-     published with permission. Reconstructed from the PDF appendix: rules unchanged, lines that
+     published with permission. Rebuilt from a Markdown conversion of the jobsheet PDF: decoders unchanged, lines that
      the PDF wrapped or merged are restored. -->
 <!-- Decoder = "penerjemah" log mentah MikroTik menjadi field yang bisa dipakai rule -->
 <decoder name="mikrotik-iot">

@@ -1,7 +1,7 @@
 # ==== DETEKSI SERANGAN TAMBAHAN di MikroTik (S3 port scan & S6 ICMP flood) ====
 # Source: IoT Shield jobsheet, Job 5.A (port scan and ICMP flood detection).
 # Reference code by the MK2 subject teacher, published with permission.
-# Reconstructed from the PDF appendix: commands unchanged, wrapped lines rejoined.
+# Rebuilt from a Markdown conversion of the jobsheet PDF: commands unchanged, wrapped lines rejoined.
 # Jalankan SETELAH 02_firewall_ar.rsc. Semua tetap dikirim ke Wazuh via syslog yang sudah ada.
 # PENTING urutan: taruh rule-rule ini DI ATAS rule accept umum.
 # ---- S3: PORT SCAN (Nmap) ----

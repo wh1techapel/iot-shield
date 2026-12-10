@@ -1,7 +1,7 @@
 # ==== PENGAYAAN: VLAN 802.1Q SUNGGUHAN di RB951 (RouterOS v6) ====
 # Source: IoT Shield jobsheet, Pengayaan (optional 802.1Q VLAN variant of Job 1.1).
 # Reference code by the MK2 subject teacher, published with permission.
-# Reconstructed from the PDF appendix: commands unchanged, wrapped lines rejoined.
+# Rebuilt from a Markdown conversion of the jobsheet PDF: commands unchanged, wrapped lines rejoined.
 # The lab Wi-Fi key is replaced with the placeholder CHANGE_ME_WIFI_PSK.
 # ALTERNATIF dari 01_base_config.rsc (routed-port). Pakai SALAH SATU, JANGAN keduanya.
 # Ini menerapkan TAG 802.1Q asli memakai bridge vlan-filtering.

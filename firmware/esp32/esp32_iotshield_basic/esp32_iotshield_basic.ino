@@ -1,6 +1,6 @@
 // ESP32 - klien MQTT + simulasi perilaku terkompromi (butuh library PubSubClient)
 // Source: IoT Shield jobsheet, Job 3.2. Reference code by the MK2 subject teacher, published with permission.
-// Reconstructed from the PDF appendix: statements unchanged; the PDF merged the end of the sketch
+// Rebuilt from a Markdown conversion of the jobsheet PDF: statements unchanged; the PDF merged the end of the sketch
 // (from the WiFi wait loop on) into one line, so its line breaks and indentation are restored.
 // The lab Wi-Fi key is replaced with the placeholder CHANGE_ME_WIFI_PSK.
 #include <WiFi.h>

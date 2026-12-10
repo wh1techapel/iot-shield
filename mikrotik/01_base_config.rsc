@@ -1,7 +1,7 @@
 # ==== KONFIG DASAR MIKROTIK RB951 (RouterOS v6) ====
 # Source: IoT Shield jobsheet, Job 1.1 (RB951 base configuration).
 # Reference code by the MK2 subject teacher, published with permission.
-# Reconstructed from the PDF appendix: commands unchanged, wrapped lines rejoined.
+# Rebuilt from a Markdown conversion of the jobsheet PDF: commands unchanged, wrapped lines rejoined.
 # The lab Wi-Fi key is replaced with the placeholder CHANGE_ME_WIFI_PSK.
 # RB951 = 5 port Ethernet + WiFi 2.4GHz terintegrasi (wlan1) -> TIDAK perlu AP terpisah.
 # Peta antarmuka (SESUAIKAN):

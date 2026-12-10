@@ -2,7 +2,7 @@
 # /var/ossec/active-response/bin/iotshield-respond.py
 # Satu logika respons untuk S1 (blokir penyerang) & S2 (isolasi perangkat)
 # Source: IoT Shield jobsheet, Lampiran Kode B. Reference code by the MK2 subject teacher,
-# published with permission. Reconstructed from the PDF appendix: code unchanged,
+# published with permission. Rebuilt from a Markdown conversion of the jobsheet PDF: code unchanged,
 # blank lines restored.
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

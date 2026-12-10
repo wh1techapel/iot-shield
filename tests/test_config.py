@@ -80,10 +80,16 @@ class WazuhFilesTest(unittest.TestCase):
             self.assertTrue(command in commands or command == "firewall-drop", command)
 
     def test_tier_2_and_tier_3_timeouts_match_the_script(self):
+        # Wazuh's active-response timeout (seconds) and the router entry timeout in the script must agree.
         timeouts = {response.findtext("rules_id"): response.findtext("timeout")
                     for response in self.manager.findall("active-response")
                     if response.findtext("command") == "iotshield-respond"}
         self.assertEqual(timeouts, {"100250,100201": "600", "100300": "3600"})
+        script = read("wazuh", "active-response", "iotshield-respond.py")
+        tiers = dict((tier, value) for value, tier in re.findall(r'timeout, tier = "(\w+)", "(TIER-\d)"', script))
+        seconds = {"m": 60, "h": 3600}
+        as_seconds = {tier: str(int(value[:-1]) * seconds[value[-1]]) for tier, value in tiers.items()}
+        self.assertEqual(as_seconds, {"TIER-2": timeouts["100250,100201"], "TIER-3": timeouts["100300"]})
 
     def test_job_5_rules_do_not_trigger_a_response(self):
         # Documented in docs/reference-vs-as-built.md. If the config is fixed, update that page too.

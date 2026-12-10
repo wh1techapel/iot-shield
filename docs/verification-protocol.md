@@ -33,6 +33,10 @@ the result, and stop at the first failure: fix that component before the next ph
 | 19 | Enforcement | (Kali) `ssh 10.10.20.10` after the block | timeout or refused |
 | 20 | Release | wait for the timeout; (router) `/ip firewall address-list print` | the address is gone, the log shows `RELEASE` |
 
+For check 15, the lab added `-o PubkeyAcceptedAlgorithms=+ssh-rsa`, because current OpenSSH clients refuse the RSA
+signatures that RouterOS v6 needs. For check 18, also look at the address list: the script logs
+`BLOKIR-PENYERANG` even when its SSH call fails.
+
 ## Phase 2: S2, agentless IoT
 
 | # | Check | Command | Expected |

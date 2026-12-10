@@ -1,7 +1,7 @@
 # ==== FIREWALL: address-list block (S1) + baseline IoT (S2) + karantina (S5) ====
 # Source: IoT Shield jobsheet, Job 2.2 (firewall, address lists, syslog).
 # Reference code by the MK2 subject teacher, published with permission.
-# Reconstructed from the PDF appendix: commands unchanged, wrapped lines rejoined.
+# Rebuilt from a Markdown conversion of the jobsheet PDF: commands unchanged, wrapped lines rejoined.
 # buat grup hak akses & user khusus utk Wazuh (hanya boleh dari IP Manager 10.10.10.5)
 /user group add name=wazuh-api policy=ssh,read,write,test
 /user add name=wazuh-ar group=wazuh-api address=10.10.10.5

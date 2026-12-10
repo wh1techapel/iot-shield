@@ -1,6 +1,6 @@
 <!-- tambahkan ke /var/ossec/etc/ossec.conf pada Wazuh Manager -->
 <!-- Source: IoT Shield jobsheet, Job 2.4. Reference configuration by the MK2 subject teacher,
-     published with permission. Reconstructed from the PDF appendix, unchanged. -->
+     published with permission. Rebuilt from a Markdown conversion of the jobsheet PDF, unchanged. -->
 <!-- terima log syslog dari MikroTik (port 514/udp), hanya dari IP MikroTik 10.10.10.1 -->
 <remote>
   <connection>syslog</connection>

@@ -1,6 +1,6 @@
 <!-- /var/ossec/etc/rules/local_rules.xml -->
 <!-- Source: IoT Shield jobsheet, Job 3.1 and Job 5. Reference code by the MK2 subject teacher,
-     published with permission. Reconstructed from the PDF appendix: rules unchanged, lines that
+     published with permission. Rebuilt from a Markdown conversion of the jobsheet PDF: rules unchanged, lines that
      the PDF wrapped or merged are restored. -->
 <!-- Rule = aturan: "jika log cocok pola X, beri level bahaya Y". Level tinggi memicu respons. -->
 <group name="iot,mikrotik,iotshield,">

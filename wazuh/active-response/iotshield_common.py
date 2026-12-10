@@ -1,6 +1,6 @@
 # /var/ossec/active-response/bin/iotshield_common.py  (modul bersama)
 # Source: IoT Shield jobsheet, Lampiran Kode A. Reference code by the MK2 subject teacher,
-# published with permission. Reconstructed from the PDF appendix: code unchanged,
+# published with permission. Rebuilt from a Markdown conversion of the jobsheet PDF: code unchanged,
 # blank lines restored.
 import sys, json, datetime, subprocess, ipaddress, os
 

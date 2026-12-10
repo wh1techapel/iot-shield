@@ -13,11 +13,11 @@
 ## Permission and license
 
 The teacher allowed this material to be published. No open-source license has been agreed for it, so all rights
-remain with the authors. You may read it and run it in your own lab for learning. Ask before you redistribute it or
-reuse it in other work.
+remain with the authors. To reuse any of it, ask the owner of this repository first.
 
 ## Changes from the jobsheet
 
-The jobsheet survives only as a PDF converted to Word, so the code was rebuilt from that text. Code tokens are
-unchanged. Blank lines are restored, lines that the PDF wrapped or merged are restored, and the lab Wi-Fi key is
-replaced with `CHANGE_ME_WIFI_PSK`. Each file names its jobsheet section in its first lines.
+The jobsheet survives as a PDF. The code was rebuilt from a Markdown conversion of that PDF and checked against a
+Word conversion of it. Code tokens are unchanged. Blank lines are restored, lines that the conversion wrapped or
+merged are restored, and the lab Wi-Fi key is replaced with `CHANGE_ME_WIFI_PSK`. Each file names its jobsheet
+section in its first lines.

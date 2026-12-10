@@ -66,15 +66,16 @@ written to `/var/ossec/logs/active-responses.log` with the prefix `iotshield:`.
 |---|---|---|---|
 | 1 | one suspicious event (100200, 100270, or one or two failed SSH logins) | alert only | none |
 | 2 | a confirmed pattern (100250, 100201) | block or isolate | 10 minutes |
-| 3 | 3 offences from one address in an hour (100300, level 12) | the same, plus a notification | 1 hour |
+| 3 | 3 offences from one address in an hour (100300, level 12) | the same, plus a notification | 1 hour, which may end early |
 
 Rule 100300 counts alerts in the group `iotshield_offense`. Rules 100201, 100250, 100260, 100271 and 100280 are in
-that group.
+that group. Weak point 3 in [reference-vs-as-built.md](reference-vs-as-built.md) explains why the one-hour entry may
+fail or be removed early.
 
 ## Trust and access
 
-- The manager logs in to the router as `wazuh-ar`. That user's group allows `ssh,read,write,test`, and the user is
-  bound to the address 10.10.10.5.
+- The manager logs in to the router as `wazuh-ar`. That user's group allows `ssh,read,write,test`, and the account
+  accepts logins only from 10.10.10.5.
 - The private key stays on the manager in `/var/ossec/.ssh/`, readable by the `wazuh` group.
 - The manager accepts syslog only from the router, 10.10.10.1 (`<allowed-ips>` in the manager snippet).
 

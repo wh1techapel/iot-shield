@@ -19,15 +19,16 @@ teacher's permission. See [NOTICE.md](NOTICE.md).
 | S3 port scan | MikroTik port scan detection (`PORTSCAN`) | 100260 | see the note below |
 | S4 MQTT connection flood | Mosquitto log read by the agent on the Pi | 100270, then 100271 at 10 in 30 s | see the note below |
 | S6 ICMP flood | MikroTik rate limit (`ICMP-FLOOD`) | 100280 | see the note below |
-| S5 escalation | 3 offences from one IP in an hour | 100300 | same list for 1 hour, optional Telegram message |
+| S5 escalation | 3 offences from one IP in an hour | 100300 | same list for 1 hour (may not hold, see below), optional Telegram message |
 
 One script, [`iotshield-respond.py`](wazuh/active-response/iotshield-respond.py), handles every response. It skips
 whitelisted addresses, chooses isolation for the IoT subnet and blocking for anything else, and picks the duration
-from the alert level. It reaches the router over SSH with a key that only works from the manager.
+from the alert level. It reaches the router over SSH, as a router account that accepts logins only from the manager.
 
 Note: in the reference `ossec.conf`, only rules 100250, 100201 and 100300 trigger the response. Rules 100260, 100271
-and 100280 raise alerts and count towards the escalation, but do not block on their own.
-[docs/reference-vs-as-built.md](docs/reference-vs-as-built.md) lists this and the other gaps.
+and 100280 raise alerts and count towards the escalation, so they block through tier 3, not on the first alert. The
+one-hour tier 3 block may also end early.
+[docs/reference-vs-as-built.md](docs/reference-vs-as-built.md) lists these and the other weak points.
 
 ## The lab as built
 
@@ -63,7 +64,7 @@ Ports, addressing and setup: [docs/lab-setup.md](docs/lab-setup.md). Detection a
   scripts and firewall were not identical to the reference code. See
   [docs/reference-vs-as-built.md](docs/reference-vs-as-built.md).
 - The hardware is no longer set up, so nothing here was re-run on a router. The unit tests check the response logic
-  only, with a fake SSH call.
+  with a fake SSH call, and check that the Wazuh and RouterOS files agree with each other.
 
 ## Repository layout
 

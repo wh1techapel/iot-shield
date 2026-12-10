@@ -1,5 +1,5 @@
 // Source: IoT Shield jobsheet, Lampiran Kode C (esp32_iotshield_pameran.ino). Reference code by the
-// MK2 subject teacher, published with permission. Reconstructed from the PDF appendix: code unchanged.
+// MK2 subject teacher, published with permission. Rebuilt from a Markdown conversion of the jobsheet PDF: code unchanged.
 // The lab Wi-Fi key is replaced with the placeholder CHANGE_ME_WIFI_PSK.
 /*  ============================================================
     IoT Shield - ESP32 versi PAMERAN (indikator LED + buzzer + tombol)
@@ -24,7 +24,7 @@
 #include <PubSubClient.h>
 // ==== Pengaturan jaringan (sama seperti sketch dasar) ====
 const char* SSID = "LAB-IOT";            // nama WiFi dari RB951
-const char* PASS = "CHANGE_ME_WIFI_PSK";           // kata sandi WiFi
+const char* PASS = "CHANGE_ME_WIFI_PSK"; // kata sandi WiFi
 IPAddress local(10,10,30,10), gw(10,10,30,1), mask(255,255,255,0), dns(8,8,8,8);
 IPAddress broker(10,10,20,10);           // broker MQTT (lalu lintas DIIZINKAN)
 IPAddress badHost(10,10,99,100);         // "C2" penyerang (lalu lintas TERLARANG)

@@ -62,11 +62,17 @@ The jobsheet builds the lab in this order. Each step names the file it uses.
 5. **SSH and Mosquitto** on the Pi (Job 1.5): a `labuser` account as the brute force target, and
    [`raspberry-pi/mosquitto/lab.conf`](../raspberry-pi/mosquitto/lab.conf) in `/etc/mosquitto/conf.d/`.
 6. **SSH key from the manager to the router** (Job 2.1). Create an RSA key without a passphrase in
-   `/var/ossec/.ssh/mikrotik_key`, owned by `root:wazuh`, mode 640. Import the public key for the router user
-   `wazuh-ar`. RouterOS v6 accepts only RSA keys. Test it as the `wazuh` user:
+   `/var/ossec/.ssh/mikrotik_key`, owned by `root:wazuh`, mode 640. The router user `wazuh-ar` must exist before you
+   import the key, so first run the two `/user` lines at the top of
+   [`02_firewall_ar.rsc`](../mikrotik/02_firewall_ar.rsc). Then import the public key for `wazuh-ar`. RouterOS v6
+   accepts only RSA keys, which current OpenSSH clients refuse unless told otherwise. Test it as the `wazuh` user, with
+   the option the lab added:
    ```bash
-   sudo -u wazuh ssh -i /var/ossec/.ssh/mikrotik_key wazuh-ar@10.10.10.1 "/system identity print"
+   sudo -u wazuh ssh -i /var/ossec/.ssh/mikrotik_key -o PubkeyAcceptedAlgorithms=+ssh-rsa \
+     wazuh-ar@10.10.10.1 "/system identity print"
    ```
+   The response script does not pass this option. See weak point 1 in
+   [reference-vs-as-built.md](reference-vs-as-built.md).
 7. **Router firewall and syslog** (Job 2.2): [`mikrotik/02_firewall_ar.rsc`](../mikrotik/02_firewall_ar.rsc). It
    creates the `wazuh-ar` user, allowed to log in only from 10.10.10.5. The drop and log rules must sit above any
    accept rule.
